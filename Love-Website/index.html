@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JAAN ❤️ Ultimate Romantic Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,#ff0080 0%,#180018 35%,#000000 100%);
+
+    overflow-x:hidden;
+
+    color:white;
+}
+
+/* ================= STARS ================= */
+
+.stars{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    z-index:-2;
+}
+
+.star{
+
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:0.2;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* ================= FLOATING HEARTS ================= */
+
+.hearts{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-1;
+}
+
+.heart{
+
+    position:absolute;
+
+    color:#ff4da6;
+
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.hero h1{
+
+    font-size:7rem;
+
+    font-family:'Dancing Script',cursive;
+
+    color:#ff4da6;
+
+    text-shadow:
+    0 0 20px #ff4da6,
+    0 0 50px #ff0080;
+}
+
+.hero p{
+
+    max-width:850px;
+
+    margin-top:20px;
+
+    line-height:2;
+
+    color:#ffd6eb;
+
+    font-size:1.2rem;
+}
+
+.hero button{
+
+    margin-top:40px;
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    45deg,
+    #ff0066,
+    #ff4da6);
+
+    color:white;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    transition:0.5s;
+
+    box-shadow:
+    0 0 25px rgba(255,77,166,0.5);
+}
+
+.hero button:hover{
+
+    transform:
+    scale(1.1);
+
+    box-shadow:
+    0 0 40px #ff4da6;
+}
+
+/* ================= CINEMATIC PHOTO SLIDER ================= */
+
+.cinema-section{
+
+    width:100%;
+
+    padding:100px 20px;
+
+    text-align:center;
+}
+
+.cinema-title{
+
+    font-size:5rem;
+
+    color:#ff4da6;
+
+    font-family:'Dancing Script',cursive;
+
+    text-shadow:
+    0 0 20px #ff4da6,
+    0 0 50px #ff0080;
+}
+
+.cinema-subtitle{
+
+    color:#ffd6eb;
+
+    margin-top:10px;
+
+    font-size:1.2rem;
+}
+
+/* ================= SLIDER ================= */
+
+.slider-container{
+
+    position:relative;
+
+    width:95%;
+
+    max-width:1200px;
+
+    height:700px;
+
+    margin:60px auto;
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 40px rgba(255,77,166,0.4),
+    0 0 100px rgba(255,77,166,0.15);
+
+    background:black;
+}
+
+.slider-track{
+
+    width:100%;
+    height:100%;
+
+    position:relative;
+}
+
+/* ================= SLIDE ================= */
+
+.slide{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    opacity:0;
+
+    transform:scale(1.1);
+
+    transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+.slide.active{
+
+    opacity:1;
+
+    transform:scale(1);
+}
+
+/* ================= IMAGE ================= */
+
+.slide img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    filter:
+    brightness(0.7)
+    saturate(1.2);
+}
+
+/* ================= OVERLAY ================= */
+
+.slide-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    transparent 20%,
+    rgba(0,0,0,0.95));
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    flex-direction:column;
+
+    padding:60px;
+
+    text-align:left;
+}
+
+.slide-overlay h2{
+
+    font-size:4rem;
+
+    color:white;
+
+    font-family:'Dancing Script',cursive;
+
+    text-shadow:
+    0 0 20px #ff4da6;
+}
+
+.slide-overlay p{
+
+    margin-top:15px;
+
+    color:#ffd6eb;
+
+    font-size:1.2rem;
+
+    line-height:2;
+}
+
+/* ================= BUTTONS ================= */
+
+.prev,
+.next{
+
+    position:absolute;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:60px;
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:2rem;
+
+    cursor:pointer;
+
+    transition:0.5s;
+
+    z-index:10;
+}
+
+.prev:hover,
+.next:hover{
+
+    background:#ff4da6;
+
+    transform:
+    translateY(-50%)
+    scale(1.1);
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+
+/* ================= DOTS ================= */
+
+.dots{
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:15px;
+}
+
+.dot{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,0.4);
+
+    cursor:pointer;
+
+    transition:0.5s;
+}
+
+.active-dot{
+
+    background:#ff4da6;
+
+    box-shadow:
+    0 0 15px #ff4da6;
+}
+
+/* ================= SHINE ================= */
+
+.slider-container::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+    );
+
+    animation:shineMove 6s linear infinite;
+
+    z-index:5;
+}
+
+@keyframes shineMove{
+
+    from{
+        transform:translateX(-100%);
+    }
+
+    to{
+        transform:translateX(100%);
+    }
+}
+
+/* ================= LOVE LETTER ================= */
+
+.letter{
+
+    width:90%;
+    max-width:850px;
+
+    margin:100px auto;
+
+    padding:50px;
+
+    border-radius:35px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(15px);
+
+    line-height:2.3;
+
+    color:#ffe0ef;
+
+    font-size:1.2rem;
+
+    box-shadow:
+    0 0 35px rgba(255,77,166,0.2);
+
+    text-align:center;
+}
+
+/* ================= PROPOSAL ================= */
+
+.proposal{
+
+    text-align:center;
+
+    margin:120px 20px;
+}
+
+.proposal h1{
+
+    font-size:4rem;
+
+    color:#ff4da6;
+
+    font-family:'Dancing Script',cursive;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:4rem;
+    }
+
+    .cinema-title{
+        font-size:3rem;
+    }
+
+    .slider-container{
+        height:500px;
+    }
+
+    .slide-overlay{
+        padding:30px;
+    }
+
+    .slide-overlay h2{
+        font-size:2.5rem;
+    }
+
+    .slide-overlay p{
+        font-size:1rem;
+    }
+
+    .proposal h1{
+        font-size:2.5rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- STARS -->
+
+<div class="stars" id="stars"></div>
+
+<!-- HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+JAAN ❤️
+</h1>
+
+<p id="typing"></p>
+
+<button onclick="scrollToSlider()">
+Open Love Memories 💖
+</button>
+
+</section>
+
+<!-- ================= CINEMATIC PHOTO SLIDER ================= -->
+
+<section class="cinema-section">
+
+<h1 class="cinema-title">
+Magic Moments ❤️
+</h1>
+
+<p class="cinema-subtitle">
+A beautiful journey of our memories ✨
+</p>
+
+<div class="slider-container">
+
+<div class="slider-track">
+
+<!-- SLIDE 1 -->
+
+<div class="slide active">
+
+<img src="images/pic1.jpeg">
+
+<div class="slide-overlay">
+
+<h2>Forever Love ❤️</h2>
+
+<p>
+Every heartbeat belongs to you ✨
+</p>
+
+</div>
+
+</div>
+
+<!-- SLIDE 2 -->
+
+<div class="slide">
+
+<img src="images/pic2.jpeg">
+
+<div class="slide-overlay">
+
+<h2>My Happiness 😍</h2>
+
+<p>
+Your smile lights my world 💖
+</p>
+
+</div>
+
+</div>
+
+<!-- SLIDE 3 -->
+
+<div class="slide">
+
+<img src="images/pic3.jpeg">
+
+<div class="slide-overlay">
+
+<h2>Beautiful Soul 🌸</h2>
+
+<p>
+You make life magical ❤️
+</p>
+
+</div>
+
+</div>
+
+<!-- SLIDE 4 -->
+
+<div class="slide">
+
+<img src="images/pic4.jpeg">
+
+<div class="slide-overlay">
+
+<h2>Heartbeat 💞</h2>
+
+<p>
+You are my forever person ✨
+</p>
+
+</div>
+
+</div>
+
+<!-- SLIDE 5 -->
+
+<div class="slide">
+
+<img src="images/pic5.jpeg">
+
+<div class="slide-overlay">
+
+<h2>My Princess 👑</h2>
+
+<p>
+Forever mine forever loved ❤️
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+
+<button class="prev" onclick="prevSlide()">
+❮
+</button>
+
+<button class="next" onclick="nextSlide()">
+❯
+</button>
+
+<!-- DOTS -->
+
+<div class="dots">
+
+<span class="dot active-dot" onclick="showSlide(0)"></span>
+
+<span class="dot" onclick="showSlide(1)"></span>
+
+<span class="dot" onclick="showSlide(2)"></span>
+
+<span class="dot" onclick="showSlide(3)"></span>
+
+<span class="dot" onclick="showSlide(4)"></span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<div class="letter">
+
+<h1 class="cinema-title" style="font-size:3rem;">
+Love Letter 💌
+</h1>
+
+<br>
+
+My Dearest JAAN ❤️<br><br>
+
+Every moment with you feels magical ✨<br><br>
+
+Your smile is my peace,
+your eyes are my favorite universe,
+and your love is my biggest strength 💖<br><br>
+
+No matter where life takes us,
+I will always stand beside you ❤️<br><br>
+
+You are not just my love...
+you are my home 🥺💍
+
+</div>
+
+<!-- PROPOSAL -->
+
+<div class="proposal">
+
+<h1>
+Will You Stay Forever? 💍
+</h1>
+
+<br>
+
+<button onclick="yesLove()">
+YES ❤️
+</button>
+
+<button id="noBtn">
+NO 😅
+</button>
+
+</div>
+
+<script>
+
+/* ================= TYPING ================= */
+
+const text =
+"BUGGU की हर heartbeat सिर्फ तुम्हारे लिए धड़कती है ❤️ तुम मेरी दुनिया हो, मेरी खुशी हो, मेरा forever हो 💖";
+
+let i = 0;
+
+function typing(){
+
+    if(i < text.length){
+
+        document.getElementById("typing")
+        .innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing,45);
+    }
+}
+
+typing();
+
+/* ================= HEARTS ================= */
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left =
+    Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+    Math.random()*25 + 20 + "px";
+
+    heart.style.animationDuration =
+    Math.random()*5 + 5 + "s";
+
+    document.getElementById("hearts")
+    .appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+/* ================= STARS ================= */
+
+for(let i=0;i<150;i++){
+
+    const star =
+    document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left =
+    Math.random()*100 + "vw";
+
+    star.style.top =
+    Math.random()*100 + "vh";
+
+    star.style.animationDuration =
+    Math.random()*3 + 2 + "s";
+
+    document.getElementById("stars")
+    .appendChild(star);
+}
+
+/* ================= SCROLL ================= */
+
+function scrollToSlider(){
+
+    document.querySelector(".cinema-section")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+/* ================= SLIDER ================= */
+
+const slides =
+document.querySelectorAll(".slide");
+
+const dots =
+document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+
+/* ================= SHOW ================= */
+
+function showSlide(index){
+
+    slides.forEach(slide=>{
+
+        slide.classList.remove("active");
+
+    });
+
+    dots.forEach(dot=>{
+
+        dot.classList.remove("active-dot");
+
+    });
+
+    slides[index]
+    .classList.add("active");
+
+    dots[index]
+    .classList.add("active-dot");
+
+    currentSlide = index;
+}
+
+/* ================= NEXT ================= */
+
+function nextSlide(){
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+}
+
+/* ================= PREV ================= */
+
+function prevSlide(){
+
+    currentSlide--;
+
+    if(currentSlide < 0){
+
+        currentSlide = slides.length - 1;
+    }
+
+    showSlide(currentSlide);
+}
+
+/* ================= AUTO ================= */
+
+setInterval(()=>{
+
+    nextSlide();
+
+},5000);
+
+/* ================= PROPOSAL ================= */
+
+const noBtn =
+document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+    noBtn.style.position="absolute";
+
+    noBtn.style.left =
+    Math.random()*80 + "%";
+
+    noBtn.style.top =
+    Math.random()*80 + "%";
+});
+
+function yesLove(){
+
+    alert("YAYYYYY ❤️ FOREVER TOGETHER 💍💖");
+}
+
+</script>
+
+</body>
+</html>
